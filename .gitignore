@@ -1,13 +1,9 @@
-# Jekyll output
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Build output
+dist/
 
-# Ruby
-/vendor/
-.bundle/
-Gemfile.lock
+# Python
+__pycache__/
+*.pyc
 
 # OS/system files
 .DS_Store
@@ -15,3 +11,9 @@ Thumbs.db
 
 # Environment
 .env
+.venv/
+
+# Node.js
+.DS_Store
+# Sass cache
+.sass-cache/
