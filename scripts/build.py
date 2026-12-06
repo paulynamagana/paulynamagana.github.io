@@ -234,6 +234,9 @@ def inject(text, marker, content):
     start, end = f"<!-- BUILD:{marker} -->", f"<!-- /BUILD:{marker} -->"
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
+        if not content:
+            # Section deliberately removed from the template and no content for it.
+            return text
         raise ValueError(f"marker {marker!r} not found in template")
     return pattern.sub(f"{start}\n{content}\n{end}", text)
 
