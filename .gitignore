@@ -1,0 +1,19 @@
+# Build output
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS/system files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.venv/
+
+# Node.js
+.DS_Store
+# Sass cache
+.sass-cache/
