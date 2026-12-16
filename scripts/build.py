@@ -34,8 +34,8 @@ MONTHS = [
 ]
 
 TEMPLATE_PAGES = ["index.html", "projects.html", "publications.html", "teaching.html"]
-PASSTHROUGH = ["assets", "images", "robots.txt", "sitemap.xml", "404.html"]
-
+TEMPLATES = ROOT / "templates"
+STATIC = ROOT / "static"
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
@@ -305,25 +305,13 @@ def main():
         "teaching.html": {"COURSES": render_courses(courses), "TALKS": render_talks(talks)},
     }
 
-    for name in PASSTHROUGH:
-        src = ROOT / name
-        if not src.exists():
-            continue
-        dst = DIST / name
-        if src.is_dir():
-            shutil.copytree(src, dst)
-        else:
-            shutil.copy2(src, dst)
+    shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
 
     for name in TEMPLATE_PAGES:
-        text = (ROOT / name).read_text(encoding="utf-8")
+        text = (TEMPLATES / name).read_text(encoding="utf-8")
         for marker, content in injections[name].items():
             text = inject(text, marker, content)
         (DIST / name).write_text(text, encoding="utf-8")
-
-    print(f"Built {len(publications)} publications, {len(projects)} projects, "
-          f"{len(courses)} courses, {len(talks)} talks -> {DIST}")
-
 
 if __name__ == "__main__":
     main()
