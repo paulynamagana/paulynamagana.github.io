@@ -181,18 +181,32 @@ def render_featured(items):
     return "\n\n".join(out)
 
 
+def render_course_card(item):
+    return (
+        '<article class="teaching-card reveal">\n'
+        "  <div>\n"
+        f'    <h3>{esc(item.get("title"))}</h3>\n'
+        f'    <p>{esc(item.get("role"))} · {esc(item.get("institution"))}</p>\n'
+        "  </div>\n"
+        f'  <p class="teaching-card__term">{esc(item.get("term"))}</p>\n'
+        "</article>"
+    )
+
+
 def render_courses(items):
+    """One heading + card list per `group`, groups and cards ordered by `order`."""
+    if not items:
+        return ""
     items = sorted(items, key=lambda d: (d.get("order", 999), d.get("title", "")))
-    out = []
+    groups = {}
     for item in items:
+        groups.setdefault(item.get("group") or "Teaching", []).append(item)
+    out = []
+    for name, group_items in groups.items():
+        cards = "\n\n".join(render_course_card(i) for i in group_items)
         out.append(
-            '<article class="teaching-card reveal">\n'
-            "  <div>\n"
-            f'    <h3>{esc(item.get("title"))}</h3>\n'
-            f'    <p>{esc(item.get("role"))} · {esc(item.get("institution"))}</p>\n'
-            "  </div>\n"
-            f'  <p class="teaching-card__term">{esc(item.get("term"))}</p>\n'
-            "</article>"
+            f'<h2 class="year-heading">{esc(name)}</h2>\n'
+            f'<div class="project-list">\n{cards}\n</div>'
         )
     return "\n\n".join(out)
 
